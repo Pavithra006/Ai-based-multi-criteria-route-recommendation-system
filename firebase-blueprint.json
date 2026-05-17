@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account details and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "defaultSafetyPriority": { "type": "string" },
+            "budgetRange": { "type": "string" },
+            "healthConditions": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "RouteSearch": {
+      "title": "Route Search",
+      "description": "Historical route searches and their results",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "source": { "type": "string" },
+        "destination": { "type": "string" },
+        "purpose": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "selectedRoute": { "type": "object" },
+        "alternateRoutes": { "type": "array" },
+        "budget": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/users/{userId}/searches/{searchId}": {
+      "schema": "RouteSearch",
+      "description": "User search history"
+    }
+  }
+}

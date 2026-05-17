@@ -1,0 +1,6 @@
+{
+  "name": "SmartRoute AI",
+  "description": "Intelligent travel companion for safe, healthy, and budget-aware route planning using free OpenStreetMap technology.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["AI Route Analysis", "Real-time Alerts", "Budget Planning"]
+}
